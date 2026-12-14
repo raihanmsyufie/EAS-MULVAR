@@ -4,6 +4,9 @@ import math
 from alat import *
 
 H = json.load(open("hasil.json"))
+for _K in ("E", "C"):
+    _R = H[_K]
+    _R["jarak"] = [[math.hypot(round(a[0], 3) - round(b[0], 3), round(a[1], 3) - round(b[1], 3)) for b in _R["scC"]] for a in _R["scR"]]
 U, E, S, C, N11, MN = H["U"], H["E"], H["S"], H["C"], H["n11"], H["minum"]
 VAR = U["var"]
 GR = ["Lancar", "Macet"]
@@ -107,8 +110,8 @@ b1.append({
               "Hasilnya fungsi diskriminan berupa kombinasi linear prediktor yang dipakai untuk menguji perbedaan kelompok, menentukan variabel pembeda, dan mengklasifikasikan objek baru."),
         jebak("Y metrik dan X kategorik itu kebalikan dari diskriminan. Kalau Y metrik, itu regresi atau ANOVA.",
               "Tiga kelompok dengan empat prediktor menghasilkan min(2, 4) = 2 fungsi, bukan 3."),
-        latihan(q("Ada 3 kelompok pemasok dan 5 prediktor. Berapa fungsi diskriminan maksimum?", 2, "min(g − 1, p) = min(2, 5) = 2."),
-                q("Ada 4 segmen pelanggan dan 2 prediktor. Berapa fungsi maksimum?", 2, "min(3, 2) = 2. Kali ini p yang membatasi.")),
+        latihan(q("Ada 3 kelompok pemasok dan 5 prediktor. Berapa fungsi diskriminan maksimum?", 2, "\\(K=\\min(g-1,p)=\\min(2,5)=2\\)."),
+                q("Ada 4 segmen pelanggan dan 2 prediktor. Berapa fungsi maksimum?", 2, "\\(K=\\min(3,2)=2\\). Kali ini \\(p\\) yang membatasi.")),
     )})
 
 b1.append({
@@ -148,7 +151,7 @@ b1.append({
         catat("Asumsi analisis diskriminan linear meliputi data normal multivariat, matriks varians-kovarians antar kelompok homogen, tidak ada multikolinearitas, tidak ada outlier, hubungan linear, dan ukuran sampel memadai."),
         jebak("Untuk Box's M yang diharapkan justru H₀ gagal ditolak (Sig. besar). Sig. kecil berarti asumsi dilanggar.",
               "VIF dan tolerance adalah kebalikan. Tolerance 0,752 berarti VIF = 1/0,752 = 1,330."),
-        latihan(q("Tolerance suatu prediktor 0,80. Berapa VIF-nya?", 1.25, "VIF = 1/tolerance = 1/0,80 = 1,25."), q("VIF 1,097. Berapa tolerance?", 0.912, "1/1,097 = 0,912.")),
+        latihan(q("Tolerance suatu prediktor 0,80. Berapa VIF-nya?", 1.25, "\\(\\mathrm{VIF}=\\dfrac{1}{\\mathrm{Tol}}=\\dfrac{1}{0,80}=1,25\\)."), q("VIF 1,097. Berapa tolerance?", 0.912, "\\(\\mathrm{Tol}=\\dfrac{1}{1,097}=0,912\\).")),
     )})
 
 b1.append({
@@ -193,8 +196,8 @@ b1.append({
         catat("Objek baru diklasifikasikan dengan membandingkan skor diskriminannya terhadap cutting score. Jika centroid kelompok 1 lebih besar, objek dengan Z > Z<sub>cut</sub> masuk kelompok 1."),
         jebak("Arah ditentukan oleh centroid, bukan oleh tanda Z. Kalau centroid kelompok 1 negatif, Z yang lebih kecil dari Z<sub>cut</sub> justru masuk kelompok 1.",
               "Di SPSS, Prior Probabilities = All groups equal artinya pakai rumus prior sama, walaupun ukuran kelompok berbeda."),
-        latihan(q("Centroid kelompok A = 1,2 dan B = −0,8 dengan prior sama. Berapa Z<sub>cut</sub>?", 0.2, "(1,2 + (−0,8))/2 = 0,2."),
-                q("Soal sama, tetapi n_A = 60 dan n_B = 40 (berbobot). Berapa Z<sub>cut</sub>?", -0.0, "(60(−0,8) + 40(1,2))/100 = (−48 + 48)/100 = 0.", tol=0.005)),
+        latihan(q("Centroid kelompok A = 1,2 dan B = −0,8 dengan prior sama. Berapa \\(Z_{cut}\\)?", 0.2, "\\(Z_{cut}=\\dfrac{1,2+(-0,8)}{2}=0,2\\)."),
+                q("Soal sama, tetapi \\(n_A=60\\) dan \\(n_B=40\\) (berbobot). Berapa \\(Z_{cut}\\)?", -0.0, "\\(Z_{cut}=\\dfrac{60(-0,8)+40(1,2)}{100}=\\dfrac{-48+48}{100}=0\\).", tol=0.005)),
     )})
 
 b1.append({
@@ -215,8 +218,8 @@ b1.append({
                                                  ["Cross-validated", "Tidak jauh di bawah original"]], kiri=[1]),
         jebak("APER dihitung dari sel di luar diagonal, bukan dari kolom Total.", "Press's Q memakai χ² dengan df = 1, apa pun banyak kelompoknya.",
               "C_pro memakai proporsi kuadrat, bukan proporsi biasa."),
-        latihan(q("Dari 80 objek dua kelompok, 64 tepat. Berapa APER (%)?", 20, "APER = 16/80 = 0,20 = 20%.", 0.1, "%"),
-                q("Dari soal yang sama, berapa Press's Q?", 28.8, "[80 − 64(2)]²/(80 × 1) = (−48)²/80 = 28,8.", 0.05)),
+        latihan(q("Dari 80 objek dua kelompok, 64 tepat. Berapa APER (%)?", 20, "\\(\\text{APER}=\\dfrac{80-64}{80}=\\dfrac{16}{80}=0,20=20\\%\\).", 0.1, "%"),
+                q("Dari soal yang sama, berapa Press's Q?", 28.8, "\\(Q=\\dfrac{[80-64(2)]^2}{80(2-1)}=\\dfrac{(-48)^2}{80}=28,8\\).", 0.05)),
     )})
 
 b1.append({
@@ -288,7 +291,7 @@ b2.append({
              ["Kesimpulan", "Rata-rata jumlah tenaga kerja debitur lancar dan macet tidak berbeda signifikan"]], "Pengujian lengkap X₄ tenaga kerja"),
         catat("X₁, X₂, X₃ berbeda signifikan antar kelompok (Sig. 0,000 < 0,05), dengan X₃ rasio utang sebagai pembeda univariat terkuat (Λ terkecil 0,553). X₄ tidak berbeda signifikan (Sig. 0,294)."),
         jebak("Variabel terkuat dipilih dari Λ terkecil atau F terbesar, bukan Λ terbesar.", "Uji ini univariat. Variabel yang tidak signifikan di sini tetap boleh ada di fungsi."),
-        latihan(q("Dengan F = 35,206, df1 = 1, df2 = 88, berapa Λ X₂?", 0.714, "1/(1 + 35,206/88) = 1/1,400 = 0,714.", 0.002)),
+        latihan(q("Dengan F = 35,206, df1 = 1, df2 = 88, berapa Λ X₂?", 0.714, "\\(\\Lambda=\\dfrac{1}{1+35,206/88}=\\dfrac{1}{1,400}=0,714\\).", 0.002)),
     )})
 
 b2.append({
@@ -346,7 +349,7 @@ b2.append({
              ["Kesimpulan", "Fungsi diskriminan signifikan membedakan debitur lancar dan macet, dengan korelasi kanonik 0,773"]]),
         jebak("Eigenvalue 1,482 bukan persen dan bukan korelasi.", "Korelasi kanonik dikuadratkan dulu sebelum dibaca sebagai persen variasi.",
               "Λ kecil itu bagus, kebalikan dari intuisi \"angka besar berarti kuat\"."),
-        latihan(q("Eigenvalue 0,850. Berapa Wilks Λ?", 0.541, "1/1,850 = 0,541.", 0.002), q("Eigenvalue 0,850. Berapa korelasi kanonik?", 0.678, "√(0,850/1,850) = √0,4595 = 0,678.", 0.002)),
+        latihan(q("Eigenvalue 0,850. Berapa Wilks Λ?", 0.541, "\\(\\Lambda=\\dfrac{1}{1+0,850}=\\dfrac{1}{1,850}=0,541\\).", 0.002), q("Eigenvalue 0,850. Berapa korelasi kanonik?", 0.678, "\\(r_c=\\sqrt{\\dfrac{0,850}{1,850}}=\\sqrt{0,4595}=0,678\\).", 0.002)),
     )})
 
 b2.append({
@@ -399,7 +402,7 @@ b2.append({
         jebak("Pakai koefisien tak terstandardisasi (Canonical Discriminant Function Coefficients) untuk menghitung Z, bukan koefisien standar.",
               "Jangan lupa konstanta 0,799."),
         latihan(q("Calon C punya X₁ = 70, X₂ = 8, X₃ = 55, X₄ = 11. Berapa Z?", 0.799 + 0.025 * 70 + 0.188 * 8 - 0.067 * 55 - 0.045 * 11,
-                  "0,799 + 1,750 + 1,504 − 3,685 − 0,495 = −0,127. Karena −0,127 > −0,135, tipis sekali masuk Lancar.", 0.003)),
+                  "\\(Z=0,799+0,025(70)+0,188(8)-0,067(55)-0,045(11)=0,799+1,750+1,504-3,685-0,495=-0,127\\). Karena \\(-0,127>-0,135\\), tipis sekali masuk Lancar.", 0.003)),
     )})
 
 kl = U["klas"]
@@ -450,8 +453,8 @@ b3.append({
                                             ["df", "p(g − 1)", "4"], ["Eigenvalue dari r_c", "r_c²/(1 − r_c²)", "0,597/0,403 = 1,48"]], kiri=[1, 2]),
         kalk([kk([["−(90−1−(4+2)÷2)"], "×", "ln", ["0.403"], ")", "="], "Hitung χ² Bartlett.", "78.164")], "χ² Bartlett"),
         jebak("ln, bukan log. log₁₀(0,403) = −0,395 memberi χ² yang salah."),
-        latihan(q("Λ = 0,62, N = 60, p = 3, g = 2. Berapa χ² Bartlett?", -(60 - 1 - 2.5) * math.log(0.62), "−(60 − 1 − 2,5) ln 0,62 = 56,5 × 0,478 = 27,03.", 0.05),
-                q("r_c = 0,60. Berapa eigenvalue?", 0.5625, "0,36/(1 − 0,36) = 0,5625.", 0.002)),
+        latihan(q("Λ = 0,62, N = 60, p = 3, g = 2. Berapa χ² Bartlett?", -(60 - 1 - 2.5) * math.log(0.62), "\\(\\chi^2=-\\left[60-1-\\tfrac{3+2}{2}\\right]\\ln 0,62=56,5\\times0,478=27,03\\).", 0.05),
+                q("\\(r_c=0,60\\). Berapa eigenvalue?", 0.5625, "\\(\\lambda=\\dfrac{r_c^2}{1-r_c^2}=\\dfrac{0,36}{1-0,36}=0,5625\\).", 0.002)),
     )})
 
 b3.append({
@@ -459,9 +462,9 @@ b3.append({
     "kenapa": f"<p>Pola soalnya tetap, diberi fungsi Z dan centroid, diminta {mk('menentukan kelompok objek baru')}. Selalu tulis tiga baris, skor, titik potong, keputusan.</p>",
     "blok": T(
         kertas("Z = 0,799 + 0,025(70) + 0,188(8) − 0,067(55) − 0,045(11) = −0,127<br>Z<sub>cut</sub> = (1,077 + (−1,346))/2 = −0,135<br>Karena Z̄<sub>Lancar</sub> > Z̄<sub>Macet</sub> dan Z = −0,127 > −0,135, objek diklasifikasikan Lancar."),
-        latihan(q("Fungsi Z = −2,10 + 0,05X₁ + 0,30X₂. Objek X₁ = 30, X₂ = 4. Berapa Z?", -2.1 + 1.5 + 1.2, "−2,10 + 1,50 + 1,20 = 0,60."),
-                q("Centroid A = 0,90 (n = 30) dan B = −0,60 (n = 45). Berapa Z<sub>cut</sub> berbobot?", (30 * -0.6 + 45 * 0.9) / 75, "(30(−0,60) + 45(0,90))/75 = (−18 + 40,5)/75 = 0,30.", 0.003),
-                q("Dengan Z<sub>cut</sub> = 0,30 dan Z objek 0,60, objek masuk A (ketik 1) atau B (ketik 2)?", 1, "Centroid A lebih besar dan 0,60 > 0,30, jadi A.", 0)),
+        latihan(q("Fungsi Z = −2,10 + 0,05X₁ + 0,30X₂. Objek X₁ = 30, X₂ = 4. Berapa Z?", -2.1 + 1.5 + 1.2, "\\(Z=-2,10+0,05(30)+0,30(4)=-2,10+1,50+1,20=0,60\\)."),
+                q("Centroid A = 0,90 (n = 30) dan B = −0,60 (n = 45). Berapa \\(Z_{cut}\\) berbobot?", (30 * -0.6 + 45 * 0.9) / 75, "\\(Z_{cut}=\\dfrac{30(-0,60)+45(0,90)}{75}=\\dfrac{-18+40,5}{75}=0,30\\).", 0.003),
+                q("Dengan \\(Z_{cut}=0,30\\) dan \\(Z\\) objek 0,60, objek masuk A (ketik 1) atau B (ketik 2)?", 1, "Centroid A lebih besar dan \\(0,60>0,30\\), jadi A.", 0)),
     )})
 
 N3 = N11["m"]
@@ -473,9 +476,9 @@ b3.append({
               [["Sangat Rentan", *map(str, N3[0]), "26"], ["Rentan", *map(str, N3[1]), "16"], ["Agak Rentan", *map(str, N3[2]), "32"]], judul="Contoh tiga kelompok (EAS 2025 no 11)"),
         rumus(L(r"\begin{aligned}\text{Akurasi}&=\frac{23+10+28}{74}=\frac{61}{74}=«a»,\quad \text{APER}=«b»\\ Q&=\frac{[74-61(3)]^2}{74(3-1)}=\frac{(-109)^2}{148}=«q»\\ C_{pro}&=\left(\tfrac{26}{74}\right)^2+\left(\tfrac{16}{74}\right)^2+\left(\tfrac{32}{74}\right)^2=«c»\end{aligned}",
                 a=n(N11["akurasi"], 3).replace(",", "{,}"), b=n(N11["aper"], 3).replace(",", "{,}"), q=n(N11["Q"], 2).replace(",", "{,}"), c=n(N11["cpro"], 3).replace(",", "{,}")), None),
-        latihan(q("Confusion matrix 2 kelompok, [[40, 10], [5, 45]]. Akurasi (%)?", 85, "(40 + 45)/100 = 85%.", 0.1, "%"),
-                q("Untuk matriks yang sama, berapa Press's Q?", 49, "[100 − 85(2)]²/100 = 4900/100 = 49.", 0.05),
-                q("n₁ = 50, n₂ = 50. Berapa C_pro?", 0.5, "0,5² + 0,5² = 0,5.", 0.002)),
+        latihan(q("Confusion matrix 2 kelompok, [[40, 10], [5, 45]]. Akurasi (%)?", 85, "\\(\\text{Akurasi}=\\dfrac{40+45}{100}=85\\%\\).", 0.1, "%"),
+                q("Untuk matriks yang sama, berapa Press's Q?", 49, "\\(Q=\\dfrac{[100-85(2)]^2}{100(1)}=\\dfrac{4900}{100}=49\\).", 0.05),
+                q("\\(n_1=50,\\;n_2=50\\). Berapa \\(C_{pro}\\)?", 0.5, "\\(C_{pro}=0,5^2+0,5^2=0,5\\).", 0.002)),
     )})
 
 # =====================================================================
@@ -511,8 +514,8 @@ b4.append({
         teks_ul("Massa adalah bobot kategori. Kategori yang sering muncul berbobot besar.", "Rata-rata semua profil baris sama dengan massa kolom (profil rata-rata).",
            "Makin jauh sebuah profil dari profil rata-rata, makin jauh titiknya dari pusat plot.", "Kategori harus saling lepas dan lengkap, satu objek hanya masuk satu sel."),
         jebak("Profil baris dibagi total baris, profil kolom dibagi total kolom. Jangan dibagi n.", "Massa adalah proporsi terhadap total n, bukan persen di dalam satu kategori."),
-        latihan(q("Baris berisi 68, 40, 18, 6, 28 (total 160). Berapa profil sel pertama?", 0.425, "68/160 = 0,425."),
-                q("Total kolom e-wallet 194 dari n = 640. Berapa massa kolomnya?", 0.303, "194/640 = 0,303.")),
+        latihan(q("Baris berisi 68, 40, 18, 6, 28 (total 160). Berapa profil sel pertama?", 0.425, "\\(\\dfrac{68}{160}=0,425\\)."),
+                q("Total kolom e-wallet 194 dari n = 640. Berapa massa kolomnya?", 0.303, "\\(c_j=\\dfrac{194}{640}=0,303\\).")),
     )})
 
 b4.append({
@@ -525,7 +528,7 @@ b4.append({
         tabel(["Normalisasi SPSS", "Pemakaian"], [["Symmetrical (default)", "Baris dan kolom diperlakukan setara, paling cocok untuk biplot"],
                                                   ["Row principal", "Jarak antar baris di plot = jarak chi-square"], ["Column principal", "Jarak antar kolom di plot = jarak chi-square"]], kiri=[1]),
         jebak("Singular value bukan inersia. Inersia = singular value kuadrat, misalnya 0,399² = 0,159.", "Tabel 4 × 5 punya paling banyak min(3, 4) = 3 dimensi, bukan 4."),
-        latihan(q("Tabel 3 × 6. Berapa dimensi maksimum?", 2, "min(2, 5) = 2."), q("χ² = 64, n = 400. Berapa inersia total?", 0.16, "64/400 = 0,16.", 0.001)),
+        latihan(q("Tabel 3 × 6. Berapa dimensi maksimum?", 2, "\\(K_{maks}=\\min(3-1,6-1)=\\min(2,5)=2\\)."), q("χ² = 64, n = 400. Berapa inersia total?", 0.16, "\\(\\mathrm{In}=\\dfrac{\\chi^2}{n}=\\dfrac{64}{400}=0,16\\).", 0.001)),
     )})
 
 b4.append({
@@ -552,7 +555,7 @@ b4.append({
            "Pada normalisasi symmetrical, jarak baris ke kolom bersifat pendekatan, dikonfirmasi dengan profil dan arah dari pusat."),
         kalk([kk([["√((A−C)²+(B−D)²)"]], "Ketik dengan ALPHA, A dan B skor baris, C dan D skor kolom."), kk(["CALC"], "Isi empat angka, tekan = tiap kali."),
               kk(["CALC"], "Ganti pasangan titik tanpa mengetik ulang rumus.")], "Jarak Euclidean dengan CALC"),
-        latihan(q("Titik baris (0,368; 0,625) dan kolom (0,457; 0,878). Berapa jaraknya?", math.hypot(0.368 - 0.457, 0.625 - 0.878), "√(0,089² + 0,253²) = √0,0719 = 0,268.", 0.002)),
+        latihan(q("Titik baris (0,368; 0,625) dan kolom (0,457; 0,878). Berapa jaraknya?", math.hypot(0.368 - 0.457, 0.625 - 0.878), "\\(d=\\sqrt{(0,368-0,457)^2+(0,625-0,878)^2}=\\sqrt{0,0719}=0,268\\).", 0.002)),
     )})
 
 b4.append({
@@ -619,8 +622,8 @@ b5.append({
              ["Keputusan", "135,620 > 21,026 dan 0,000 < 0,05, H₀ ditolak"], ["Kesimpulan", "Usia pelanggan dan metode pembayaran berhubungan, analisis korespondensi layak dilanjutkan"]]),
         rumus(r"V=\sqrt{\frac{\chi^2}{n\,\min(I-1,J-1)}}=\sqrt{\frac{135{,}620}{640\times3}}=0{,}266", None, "Cramér's V, kekuatan hubungan (sedang)"),
         jebak("H₀ uji χ² adalah saling bebas. Menolak H₀ berarti berhubungan, dan itulah yang diharapkan.", "Expected count bukan bagian output Correspondence, tetapi dari Crosstabs."),
-        latihan(q("Berapa E untuk sel ≥ 45 th dan COD? (total baris 120, kolom 122)", 120 * 122 / 640, "120 × 122/640 = 22,875.", 0.01),
-                q("Berapa sumbangan χ² sel itu jika O = 50?", (50 - 22.875) ** 2 / 22.875, "(50 − 22,875)²/22,875 = 32,16.", 0.05)),
+        latihan(q("Berapa E untuk sel ≥ 45 th dan COD? (total baris 120, kolom 122)", 120 * 122 / 640, "\\(E=\\dfrac{120\\times122}{640}=22,875\\).", 0.01),
+                q("Berapa sumbangan χ² sel itu jika O = 50?", (50 - 22.875) ** 2 / 22.875, "\\(\\dfrac{(50-22,875)^2}{22,875}=32,17\\).", 0.05)),
     )})
 
 rp, cp = E["rp"], E["cp"]
@@ -657,7 +660,7 @@ b5.append({
         uji([["Permasalahan", "Apakah plot dua dimensi cukup mewakili tabel kontingensi?"], ["Ukuran", "Proporsi inersia kumulatif dua dimensi"],
              ["Hitungan", "(0,159 + 0,052)/0,212 = 0,997"], ["Patokan", "≥ 70–80% berarti plot baik"], ["Kesimpulan", "Dua dimensi menjelaskan 99,7% inersia total, plot sangat baik mewakili tabel"]], "Bukan uji hipotesis, tetapi tetap ditulis runtut"),
         jebak("Kalau soal tidak memberi kolom Proportion, hitung Inertia dimensi dibagi Inertia total.", "Chi Square di baris Total sama dengan Pearson χ² di Crosstabs."),
-        latihan(q("Singular value dimensi 1 = 0,50 dan inersia total 0,30. Berapa proporsi dimensi 1 (%)?", 83.33, "0,50² = 0,25, lalu 0,25/0,30 = 83,3%.", 0.1, "%")),
+        latihan(q("Singular value dimensi 1 = 0,50 dan inersia total 0,30. Berapa proporsi dimensi 1 (%)?", 83.33, "\\(\\lambda_1^2=0,50^2=0,25\\), lalu \\(\\tau_1=\\dfrac{0,25}{0,30}=83,3\\%\\).", 0.1, "%")),
     )})
 
 
@@ -714,7 +717,7 @@ b5.append({
         catat("Usia pelanggan berhubungan dengan metode pembayaran (χ² = 135,620, Sig. 0,000). Plot dua dimensi menjelaskan 99,7% inersia. "
               "Pelanggan < 35 tahun berasosiasi dengan e-wallet dan paylater, 35–44 tahun dengan kartu kredit dan transfer bank, ≥ 45 tahun dengan COD. "
               "Saran, promo dompet digital dan paylater untuk pelanggan muda, promo kartu kredit untuk 35–44 tahun, dan kemudahan COD untuk pelanggan senior."),
-        latihan(q("Berapa jarak ≥ 45 th (1,044; −0,537) ke COD (0,748; −0,749)?", math.hypot(1.044 - 0.748, -0.537 + 0.749), "√(0,296² + 0,212²) = 0,364.", 0.002)),
+        latihan(q("Berapa jarak ≥ 45 th (1,044; −0,537) ke COD (0,748; −0,749)?", math.hypot(1.044 - 0.748, -0.537 + 0.749), "\\(d=\\sqrt{(1,044-0,748)^2+(-0,537+0,749)^2}=\\sqrt{0,296^2+0,212^2}=0,364\\).", 0.002)),
     )})
 
 # =====================================================================
@@ -730,10 +733,10 @@ b6.append({
                                      ["6. Inersia total", "χ²/n"], ["7. Cramér's V", "√(χ²/(n · min(I − 1, J − 1)))"]], kiri=[1]),
         kartu("Contoh mini 2 × 2", "<p>O = [[30, 20], [10, 40]], n = 100. Total baris 50, 50, total kolom 40, 60. E = [[20, 30], [20, 30]]. "
               "χ² = 10²/20 + 10²/30 + 10²/20 + 10²/30 = 5 + 3,333 + 5 + 3,333 = 16,667. df = 1, χ²(0,05; 1) = 3,841, H₀ ditolak. Inersia total 0,167.</p>"),
-        latihan(q("O = [[25, 15], [15, 45]]. Berapa E sel pertama?", 16, "Total baris 40, total kolom 40, n = 100. E = 40 × 40/100 = 16."),
+        latihan(q("O = [[25, 15], [15, 45]]. Berapa E sel pertama?", 16, "Total baris 40, total kolom 40, \\(n=100\\). \\(E=\\dfrac{40\\times40}{100}=16\\)."),
                 q("Lanjutkan, berapa χ² total?", (25 - 16) ** 2 / 16 + (15 - 24) ** 2 / 24 + (15 - 24) ** 2 / 24 + (45 - 36) ** 2 / 36,
-                  "E = [[16, 24], [24, 36]]. χ² = 81/16 + 81/24 + 81/24 + 81/36 = 5,0625 + 3,375 + 3,375 + 2,25 = 14,06.", 0.02),
-                q("Tabel 3 × 4 dengan χ² = 30 dan n = 300. Berapa Cramér's V?", math.sqrt(30 / 300 / 2), "√(30/(300 × 2)) = √0,05 = 0,224.", 0.002)),
+                  "\\(E=\\begin{bmatrix}16&24\\\\24&36\\end{bmatrix}\\), \\(\\chi^2=\\dfrac{81}{16}+\\dfrac{81}{24}+\\dfrac{81}{24}+\\dfrac{81}{36}=5,0625+3,375+3,375+2,25=14,06\\).", 0.02),
+                q("Tabel 3 × 4 dengan χ² = 30 dan n = 300. Berapa Cramér's V?", math.sqrt(30 / 300 / 2), "\\(V=\\sqrt{\\dfrac{30}{300\\times2}}=\\sqrt{0,05}=0,224\\).", 0.002)),
     )})
 b6.append({
     "id": "hk-inersia", "judul": "Profil, singular value, dan persen inersia", "meta": "Melengkapi tabel Summary yang dikosongkan",
@@ -741,8 +744,8 @@ b6.append({
     "blok": T(
         tabel(["Diketahui", "Dicari", "Rumus"], [["Singular value", "Inertia", "sv²"], ["Inertia", "Singular value", "√inertia"], ["Inertia tiap dimensi", "Proportion", "inertia/total"],
                                                  ["χ² dan n", "Inersia total", "χ²/n"], ["Proportion dua dimensi", "Persen keragaman", "τ₁ + τ₂"]], kiri=[2]),
-        latihan(q("Singular value 0,30 dan 0,20, total inersia 0,14. Berapa persen kumulatif dua dimensi?", (0.09 + 0.04) / 0.14 * 100, "(0,09 + 0,04)/0,14 = 92,9%.", 0.15, "%"),
-                q("Inertia dimensi 2 = 0,052. Berapa singular value?", math.sqrt(0.052), "√0,052 = 0,228.", 0.002)),
+        latihan(q("Singular value 0,30 dan 0,20, total inersia 0,14. Berapa persen kumulatif dua dimensi?", (0.09 + 0.04) / 0.14 * 100, "\\(\\dfrac{0,30^2+0,20^2}{0,14}=\\dfrac{0,09+0,04}{0,14}=92,9\\%\\).", 0.15, "%"),
+                q("Inertia dimensi 2 = 0,052. Berapa singular value?", math.sqrt(0.052), "\\(\\lambda_2=\\sqrt{0,052}=0,228\\).", 0.002)),
     )})
 b6.append({
     "id": "hk-jarak", "judul": "Jarak Euclidean dan jarak chi-square", "meta": "Dua jarak, dua kegunaan",
@@ -750,8 +753,8 @@ b6.append({
     "blok": T(
         rumus(L(r"d_{\chi^2}(<25,\,25\text{–}34)=\sqrt{\frac{(0{,}425-0{,}379)^2}{0{,}303}+\frac{(0{,}250-0{,}242)^2}{0{,}172}+\frac{(0{,}113-0{,}158)^2}{0{,}203}+\frac{(0{,}037-0{,}126)^2}{0{,}131}+\frac{(0{,}175-0{,}095)^2}{0{,}191}}=«d»",
                 d=n(E["d_r12"], 3).replace(",", "{,}")), None, "Contoh jarak chi-square dua profil baris"),
-        latihan(q("Profil dua baris [0,6; 0,4] dan [0,3; 0,7], massa kolom [0,5; 0,5]. Berapa jarak chi-square?", math.sqrt(0.09 / 0.5 + 0.09 / 0.5), "√(0,09/0,5 + 0,09/0,5) = √0,36 = 0,6.", 0.002),
-                q("Titik (−1,019; −0,268) dan (−1,133; −0,306). Jarak Euclidean?", math.hypot(0.114, 0.038), "√(0,114² + 0,038²) = 0,120.", 0.002)),
+        latihan(q("Profil dua baris [0,6; 0,4] dan [0,3; 0,7], massa kolom [0,5; 0,5]. Berapa jarak chi-square?", math.sqrt(0.09 / 0.5 + 0.09 / 0.5), "\\(d_{\\chi^2}=\\sqrt{\\dfrac{(0,6-0,3)^2}{0,5}+\\dfrac{(0,4-0,7)^2}{0,5}}=\\sqrt{0,36}=0,6\\).", 0.002),
+                q("Titik (−1,019; −0,268) dan (−1,133; −0,306). Jarak Euclidean?", math.hypot(0.114, 0.038), "\\(d=\\sqrt{0,114^2+0,038^2}=0,120\\).", 0.002)),
     )})
 
 # =====================================================================
@@ -811,7 +814,7 @@ b8.append({
                   cek_teks("Analisis diskriminan termasuk teknik dependensi atau interdependensi?", "Dependensi", ["dependensi"], "Ada variabel respons kategorik dan prediktor metrik."),
                   cek_teks("Skala pengukuran variabel respons pada analisis diskriminan adalah …", "Kategorik (nominal atau ordinal)", ["nominal", "kategorik", "nonmetrik", "ordinal"]),
                   cek_teks("Skala pengukuran variabel prediktor pada analisis diskriminan adalah …", "Metrik (interval atau rasio)", ["metrik", "interval", "rasio"]),
-                  cek_angka("Ada 4 kelompok dan 3 prediktor. Banyak fungsi diskriminan maksimum?", 3, "min(3, 3) = 3."),
+                  cek_angka("Ada 4 kelompok dan 3 prediktor. Banyak fungsi diskriminan maksimum?", 3, "\\(K=\\min(4-1,3)=3\\)."),
                   cek_teks("Metode estimasi parameter regresi logistik adalah …", "Maximum likelihood", ["maximumlikelihood", "likelihood", "mle"]),
                   cek_teks("Uji yang dipakai untuk asumsi homogenitas matriks kovarians adalah …", "Box's M", ["box"]),
                   cek_teks("Prosedur seleksi yang memungkinkan variabel keluar lagi setelah masuk disebut …", "Stepwise selection", ["stepwise"]),
@@ -820,7 +823,7 @@ b8.append({
                   cek_teks("Analisis korespondensi menganalisis hubungan dua variabel berskala …", "Kategorik (nominal atau ordinal)", ["nominal", "kategorik", "ordinal"]),
                   cek_teks("Ukuran jarak antar profil pada analisis korespondensi adalah …", "Jarak chi-square", ["chi", "χ"]),
                   cek_teks("Nama lain plot korespondensi adalah …", "Perceptual map", ["perceptual", "peta"]),
-                  cek_angka("Tabel kontingensi 5 × 3. Banyak dimensi maksimum?", 2, "min(4, 2) = 2."),
+                  cek_angka("Tabel kontingensi 5 × 3. Banyak dimensi maksimum?", 2, "\\(K_{maks}=\\min(5-1,3-1)=2\\)."),
                   cek_teks("Matriks berisi semua tabel silang dua arah pada MCA disebut …", "Matriks Burt", ["burt"]),
                   cek_teks("Kolom output yang menunjukkan kualitas representasi titik adalah …", "Of Dimension to Inertia of Point (Total)", ["ofdimensiontoinertiaofpoint", "dimensiontoinertia", "total"]))),
 })
@@ -849,19 +852,19 @@ b8.append({
             cek_teks("Variabel pembeda univariat terkuat adalah …", "X₂ kadar air" if Sd["eq"][1][0] < Sd["eq"][0][0] else "X₁ suhu oven",
                      ["x2", "kadar"] if Sd["eq"][1][0] < Sd["eq"][0][0] else ["x1", "suhu"], "Λ terkecil, F terbesar."),
             cek_teks("Apakah asumsi homogenitas kovarians terpenuhi? (ya/tidak)", "Ya", ["ya", "terpenuhi", "homogen"], f"Sig. Box's M = {s3(Sd['boxsig'])} > 0,05, H₀ gagal ditolak."),
-            cek_angka("Berapa F tabel uji kesamaan rata-rata, F(0,05; 1; 58)?", Sd["Ftab"], f"F(0,05; 1; 58) = {n(Sd['Ftab'], 3)}.", 0.01),
-            cek_angka("Korelasi kanonik tercetak. Berapa eigenvalue yang dihapus?", Sd["eig"], f"r_c²/(1 − r_c²) = {n(Sd['rc']**2,3)}/{n(1-Sd['rc']**2,3)} = {n(Sd['eig'],3)}.", 0.005),
-            cek_angka("Berapa Wilks' Lambda yang dihapus?", Sd["wilks"], f"1/(1 + {n(Sd['eig'],3)}) = {n(Sd['wilks'],3)}, atau 1 − r_c².", 0.003),
-            cek_angka("Berapa df uji Wilks' Lambda?", 3, "p(g − 1) = 3 × 1 = 3.", 0),
-            cek_angka("Berapa χ²(0,05; df) pembanding uji Wilks?", Sd["chitab"], "χ²(0,05; 3) = 7,815.", 0.01),
-            cek_angka("Berapa persen variasi skor diskriminan yang dijelaskan perbedaan kelompok?", Sd["rc"] ** 2 * 100, f"r_c² = {n(Sd['rc']**2*100,1)}%.", 0.2, "%"),
+            cek_angka("Berapa F tabel uji kesamaan rata-rata, F(0,05; 1; 58)?", Sd["Ftab"], f"\\(F(0,05;1;58)={n(Sd['Ftab'], 3)}\\).", 0.01),
+            cek_angka("Korelasi kanonik tercetak. Berapa eigenvalue yang dihapus?", Sd["eig"], f"\\(\\lambda=\\dfrac{{r_c^2}}{{1-r_c^2}}=\\dfrac{{{n(Sd['rc']**2,3)}}}{{{n(1-Sd['rc']**2,3)}}}={n(Sd['eig'],3)}\\).", 0.005),
+            cek_angka("Berapa Wilks' Lambda yang dihapus?", Sd["wilks"], f"\\(\\Lambda=\\dfrac{{1}}{{1+{n(Sd['eig'],3)}}}={n(Sd['wilks'],3)}\\), atau \\(1-r_c^2\\).", 0.003),
+            cek_angka("Berapa df uji Wilks' Lambda?", 3, "\\(df=p(g-1)=3(1)=3\\).", 0),
+            cek_angka("Berapa χ²(0,05; df) pembanding uji Wilks?", Sd["chitab"], "\\(\\chi^2(0,05;3)=7,815\\).", 0.01),
+            cek_angka("Berapa persen variasi skor diskriminan yang dijelaskan perbedaan kelompok?", Sd["rc"] ** 2 * 100, f"\\(r_c^2={n(Sd['rc'],3)}^2={n(Sd['rc']**2*100,1)}\\%\\).", 0.2, "%"),
             cek_teks("Berdasarkan structure matrix, makin tinggi kadar air, batch cenderung ke kelompok …", "Gagal", ["gagal"],
                      "Korelasi struktur kadar air bertanda negatif dan centroid Gagal negatif, jadi searah ke Gagal."),
-            cek_angka("Berapa cutting score dengan prior sama?", Sd["cut"], f"({n(Sd['cent'][0],3)} + ({n(Sd['cent'][1],3)}))/2 = {n(Sd['cut'],3)}.", 0.003),
-            cek_angka(f"Batch baru, suhu {n(Sd['baru'][0],1)}, kadar air {n(Sd['baru'][1],1)}, waktu tekan {n(Sd['baru'][2],1)}. Berapa skor Z?", zb, f"Substitusi ke fungsi, Z = {n(zb,3)}.", 0.02),
+            cek_angka("Berapa cutting score dengan prior sama?", Sd["cut"], f"\\(Z_{{cut}}=\\dfrac{{{n(Sd['cent'][0],3)}+({n(Sd['cent'][1],3)})}}{{2}}={n(Sd['cut'],3)}\\).", 0.003),
+            cek_angka(f"Batch baru, suhu {n(Sd['baru'][0],1)}, kadar air {n(Sd['baru'][1],1)}, waktu tekan {n(Sd['baru'][2],1)}. Berapa skor Z?", zb, f"\\(Z={n(Sd['const'],3)}+{n(Sd['unstd'][0],3)}({n(Sd['baru'][0],1)})+{n(Sd['unstd'][1],3)}({n(Sd['baru'][1],1)})+{n(Sd['unstd'][2],3)}({n(Sd['baru'][2],1)})={n(zb,3)}\\).", 0.02),
             cek_teks("Batch baru itu masuk kelompok …", klas_baru, [klas_baru.lower()], f"Centroid Lolos lebih besar, Z = {n(zb,3)} {'>' if zb > Sd['cut'] else '<'} {n(Sd['cut'],3)}."),
-            cek_angka("Berapa akurasi klasifikasi (%)?", Sd["benar"] / Sd["N"] * 100, f"({cm[0][0]} + {cm[1][1]})/{Sd['N']} = {n(Sd['benar']/Sd['N']*100,1)}%.", 0.1, "%"),
-            cek_angka("Berapa Press's Q?", Sd["Q"], f"[{Sd['N']} − {Sd['benar']}(2)]²/{Sd['N']} = {n(Sd['Q'],2)}, lebih dari 3,841.", 0.05)),
+            cek_angka("Berapa akurasi klasifikasi (%)?", Sd["benar"] / Sd["N"] * 100, f"\\(\\dfrac{{{cm[0][0]}+{cm[1][1]}}}{{{Sd['N']}}}={n(Sd['benar']/Sd['N']*100,1)}\\%\\).", 0.1, "%"),
+            cek_angka("Berapa Press's Q?", Sd["Q"], f"\\(Q=\\dfrac{{[{Sd['N']}-{Sd['benar']}(2)]^2}}{{{Sd['N']}(1)}}={n(Sd['Q'],2)}>3,841\\).", 0.05)),
     )})
 
 CO = C["O"]
@@ -877,19 +880,19 @@ b8.append({
         spss("Overview Row Points (skor)", [["Shift", "Mass", "Dim 1", "Dim 2", "Ctr Dim 1"]], [[C["baris"][i], s3(C["r"][i]), s3(C["scR"][i][0]), s3(C["scR"][i][1]), s3(C["ctR"][i][0])] for i in range(3)]),
         spss("Overview Column Points (skor)", [["Cacat", "Mass", "Dim 1", "Dim 2", "Ctr Dim 1"]], [[C["kolom"][j], s3(C["c"][j]), s3(C["scC"][j][0]), s3(C["scC"][j][1]), s3(C["ctC"][j][0])] for j in range(4)]),
         sim("Paket C", 31,
-            cek_angka("Berapa df uji χ²?", 6, "(3 − 1)(4 − 1) = 6.", 0),
-            cek_angka("Berapa χ² tabel pada α = 5%?", C["chitab"], "χ²(0,05; 6) = 12,592.", 0.01),
+            cek_angka("Berapa df uji χ²?", 6, "\\(df=(3-1)(4-1)=6\\).", 0),
+            cek_angka("Berapa χ² tabel pada α = 5%?", C["chitab"], "\\(\\chi^2(0,05;6)=12,592\\).", 0.01),
             cek_teks("Apakah shift dan jenis cacat berhubungan? (ya/tidak)", "Ya", ["ya", "berhubungan"], f"χ² = {n(C['chi'],3)} > 12,592, H₀ ditolak."),
-            cek_angka("Berapa frekuensi harapan sel Pagi–Retak?", C["E"][0][0], f"{int(C['rt'][0])} × {int(C['ct'][0])}/{int(C['n'])} = {n(C['E'][0][0],2)}.", 0.02),
-            cek_angka("Berapa sumbangan χ² sel Pagi–Retak?", C["cellchi"][0][0], f"(42 − {n(C['E'][0][0],2)})²/{n(C['E'][0][0],2)} = {n(C['cellchi'][0][0],3)}.", 0.02),
-            cek_angka("Berapa inersia total?", C["tot"], f"χ²/n = {n(C['chi'],3)}/{int(C['n'])} = {n(C['tot'],3)}.", 0.002),
-            cek_angka("Berapa inersia dimensi 1 yang dihapus?", C["inr"][0], f"Singular value² = {n(C['sv'][0],3)}² = {n(C['inr'][0],3)}.", 0.002),
-            cek_angka("Berapa dimensi maksimum tabel ini?", 2, "min(2, 3) = 2.", 0),
-            cek_angka("Berapa persen keragaman dijelaskan dimensi 1?", cpr[0] * 100, f"{n(cpr[0]*100,1)}%.", 0.2, "%"),
-            cek_angka("Berapa profil baris sel Malam–Gores?", CO[2][1] / C["rt"][2], f"40/{int(C['rt'][2])} = {n(CO[2][1]/C['rt'][2],3)}.", 0.002),
-            cek_angka("Berapa profil kolom sel Pagi–Warna?", CO[0][3] / C["ct"][3], f"28/{int(C['ct'][3])} = {n(CO[0][3]/C['ct'][3],3)}.", 0.002),
-            cek_angka("Batas kontribusi titik kolom yang dianggap besar?", 0.25, "1/J = 1/4 = 0,250.", 0.001),
-            cek_angka("Berapa jarak Euclidean Malam ke Penyok?", C["jarak"][2][2], f"Dari skor kedua titik, d = {n(C['jarak'][2][2],3)}.", 0.003),
+            cek_angka("Berapa frekuensi harapan sel Pagi–Retak?", C["E"][0][0], f"\\(E=\\dfrac{{{int(C['rt'][0])}\\times{int(C['ct'][0])}}}{{{int(C['n'])}}}={n(C['E'][0][0],2)}\\).", 0.02),
+            cek_angka("Berapa sumbangan χ² sel Pagi–Retak?", C["cellchi"][0][0], f"\\(\\dfrac{{(42-{n(C['E'][0][0],2)})^2}}{{{n(C['E'][0][0],2)}}}={n(C['cellchi'][0][0],3)}\\).", 0.02),
+            cek_angka("Berapa inersia total?", C["tot"], f"\\(\\mathrm{{In}}=\\dfrac{{\\chi^2}}{{n}}=\\dfrac{{{n(C['chi'],3)}}}{{{int(C['n'])}}}={n(C['tot'],3)}\\).", 0.002),
+            cek_angka("Berapa inersia dimensi 1 yang dihapus?", C["inr"][0], f"\\(\\lambda_1^2={n(C['sv'][0],3)}^2={n(C['inr'][0],3)}\\).", 0.002),
+            cek_angka("Berapa dimensi maksimum tabel ini?", 2, "\\(K_{maks}=\\min(3-1,4-1)=2\\).", 0),
+            cek_angka("Berapa persen keragaman dijelaskan dimensi 1?", cpr[0] * 100, f"\\(\\tau_1={n(C['inr'][0],3)}/{n(C['tot'],3)}={n(cpr[0]*100,1)}\\%\\).", 0.2, "%"),
+            cek_angka("Berapa profil baris sel Malam–Gores?", CO[2][1] / C["rt"][2], f"\\(\\dfrac{{40}}{{{int(C['rt'][2])}}}={n(CO[2][1]/C['rt'][2],3)}\\).", 0.002),
+            cek_angka("Berapa profil kolom sel Pagi–Warna?", CO[0][3] / C["ct"][3], f"\\(\\dfrac{{28}}{{{int(C['ct'][3])}}}={n(CO[0][3]/C['ct'][3],3)}\\).", 0.002),
+            cek_angka("Batas kontribusi titik kolom yang dianggap besar?", 0.25, "\\(\\dfrac{1}{J}=\\dfrac{1}{4}=0,250\\).", 0.001),
+            cek_angka("Berapa jarak Euclidean Malam ke Penyok?", C["jarak"][2][2], f"\\(d=\\sqrt{{({n(C['scR'][2][0],3)}-({n(C['scC'][2][0],3)}))^2+({n(C['scR'][2][1],3)}-({n(C['scC'][2][1],3)}))^2}}={n(C['jarak'][2][2],3)}\\).", 0.003),
             cek_teks("Jenis cacat terdekat dengan shift Pagi adalah …", cdek["Pagi"], [cdek["Pagi"].lower()], "Hitung jarak Pagi ke keempat cacat, ambil terkecil."),
             cek_teks("Shift yang paling berasosiasi dengan cacat gores dan penyok adalah …", "Malam", ["malam"], "Malam berada di sisi negatif dimensi 1 bersama gores dan penyok."))),
 })
@@ -919,45 +922,8 @@ b9.append({
               "Singular value dikuadratkan dulu jadi inersia.", "Jarak terdekat dihitung, bukan ditebak dari plot.", "Profil baris dibagi total baris, bukan n."),
     )})
 
-CS = [
-    ("1. Memilih metode", [["Dipakai ketika", "Soal bertanya teknik apa yang cocok"], ["Tujuan", "Mencocokkan jenis data dengan teknik"],
-                           ["Aturan", "Y kategorik dan X metrik → diskriminan. Ada X kategorik atau asumsi dilanggar → regresi logistik. Dua variabel kategorik tanpa Y → korespondensi. Tiga kategorik atau lebih → MCA"],
-                           ["Kata kunci", "Diskriminan dependensi, korespondensi interdependensi"]]),
-    ("2. Uji beda rata-rata tiap variabel", [["Dipakai ketika", "Tabel Tests of Equality of Group Means"], ["Tujuan", "Melihat variabel mana yang membedakan kelompok secara univariat"],
-                                            ["Rumus", "F ~ F(g − 1, N − g), Λⱼ = 1/(1 + F(g − 1)/(N − g))"], ["Keputusan", "Tolak H₀ (μ sama) jika Sig. < α atau F > F tabel. Terkuat = Λ terkecil"]]),
-    ("3. Uji asumsi kovarians homogen", [["Dipakai ketika", "Tabel Log Determinants dan Test Results (Box's M)"], ["Tujuan", "Memastikan fungsi linear sah"],
-                                         ["Rumus", "H₀: Σ₁ = Σ₂ = … = Σg, df1 = (g − 1)p(p + 1)/2"], ["Keputusan", "Sig. > α, H₀ gagal ditolak, homogen (yang diharapkan)"]]),
-    ("4. Uji signifikansi fungsi", [["Dipakai ketika", "Tabel Eigenvalues dan Wilks' Lambda"], ["Tujuan", "Memastikan fungsi diskriminan bermakna"],
-                                    ["Rumus", "Λ = 1/(1 + λ), r_c = √(λ/(1 + λ)), χ² = −(N − 1 − (p + g)/2) ln Λ, df = p(g − 1), λ = r_c²/(1 − r_c²)"],
-                                    ["Keputusan", "H₀ ditolak jika Sig. < α atau χ² > χ²(α; df). Λ mendekati 0 pemisahan baik"]]),
-    ("5. Variabel pembeda terkuat", [["Dipakai ketika", "Standardized coefficients dan Structure Matrix"], ["Tujuan", "Memberi arti fungsi"],
-                                     ["Aturan", "|korelasi struktur| terbesar terkuat, ≥ 0,30 berarti. Tanda dibaca bersama tanda centroid"], ["Catatan", "Koefisien mentah tidak dipakai untuk membandingkan"]]),
-    ("6. Klasifikasi objek baru", [["Dipakai ketika", "Canonical Discriminant Function Coefficients, Group Centroids, Classification Function Coefficients"],
-                                   ["Tujuan", "Menentukan kelompok objek baru"], ["Rumus", "Z = a₀ + Σaⱼxⱼ. Z_cut = (Z̄₁ + Z̄₂)/2 (prior sama) atau (n₁Z̄₂ + n₂Z̄₁)/N (berbobot). Fungsi klasifikasi, pilih C terbesar"],
-                                   ["Keputusan", "Jika Z̄₁ > Z̄₂, Z > Z_cut masuk kelompok 1"]]),
-    ("7. Ketepatan klasifikasi", [["Dipakai ketika", "Classification Results atau confusion matrix"], ["Tujuan", "Menilai kebaikan model dibanding tebakan acak"],
-                                  ["Rumus", "Akurasi = diagonal/N, APER = 1 − akurasi, Q = [N − n_c K]²/(N(K − 1)), C_pro = Σp², C_max = n terbesar/N"],
-                                  ["Keputusan", "Q > χ²(α; 1) (3,841 atau 6,635), akurasi > 1,25 C_pro, cross-validated dekat original"]]),
-    ("8. Uji independensi", [["Dipakai ketika", "Correspondence table, Expected count, Chi-Square Tests"], ["Tujuan", "Memastikan dua variabel kategorik berhubungan sebelum plot ditafsirkan"],
-                             ["Rumus", "E = n_i· n_·j/n, χ² = Σ(O − E)²/E, df = (I − 1)(J − 1), V = √(χ²/(n min(I − 1, J − 1)))"],
-                             ["Keputusan", "Tolak H₀ (saling bebas) jika Sig. < α atau χ² > χ² tabel. Syarat ≤ 20% sel E < 5, tidak ada E < 1"]]),
-    ("9. Profil dan massa", [["Dipakai ketika", "Row Profiles, Column Profiles"], ["Tujuan", "Membandingkan komposisi kategori yang ukurannya berbeda"],
-                             ["Rumus", "Profil baris = n_ij/n_i·, profil kolom = n_ij/n_·j, massa = total/n"], ["Aturan", "Profil di atas Mass berarti kecenderungan khas kategori itu"]]),
-    ("10. Kebaikan plot", [["Dipakai ketika", "Summary dan Overview Points"], ["Tujuan", "Menilai plot dan arti dimensi"],
-                           ["Rumus", "Inertia = sv², total = χ²/n, proporsi = inertia/total, K maks = min(I − 1, J − 1)"],
-                           ["Aturan", "Kumulatif ≥ 70–80% baik. Kontribusi > 1/I atau 1/J membentuk dimensi. Kualitas mendekati 1 akurat, < 0,5 hati-hati"]]),
-    ("11. Kedekatan kategori", [["Dipakai ketika", "Score in Dimension dan biplot"], ["Tujuan", "Menentukan pasangan baris dan kolom yang berasosiasi"],
-                                ["Rumus", "d = √((x₁ − y₁)² + (x₂ − y₂)²). Jarak chi-square antar profil = √(Σ(selisih profil)²/c_j)"],
-                                ["Aturan", "Jarak terkecil terdekat. Searah dari pusat berasosiasi, berseberangan jarang bersama"]]),
-    ("12. Template uji hipotesis", [["Urutan", "Hipotesis (H₀ dan H₁ dengan notasi dan arti) → Tingkat signifikansi → Statistik uji (nilai dari output) → Daerah penolakan (nilai tabel atau Sig. < α) → Keputusan → Kesimpulan dalam konteks soal"],
-                                    ["Uji F", "Equality of Group Means, Box's M"], ["Uji χ²", "Wilks (Bartlett), independensi, Press's Q (df = 1)"],
-                                    ["Kalimat kesimpulan", "Sebut variabel dan kelompok asli, tidak berhenti di \"H₀ ditolak\""]]),
-]
-b9.append({
-    "id": "cheat", "judul": "Cheat sheet per kegunaan", "meta": "Dua belas kartu, masing-masing dipakai kapan, tujuannya, rumus, keputusan", "cetak": True,
-    "kenapa": "<p>Kartu disusun menurut situasi soal, bukan menurut bab. Saat membaca soal, cari kartu yang kolom \"Dipakai ketika\"-nya cocok, lalu ikuti rumus dan keputusannya.</p>",
-    "blok": [uji(b, j) for j, b in CS],
-})
+from cs import CS_STEPS
+b9.extend(CS_STEPS)
 
 chi = H["tab_chi"]
 Ft = H["tab_F"]

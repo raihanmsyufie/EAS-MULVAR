@@ -43,7 +43,7 @@ p, .j { text-align: justify; hyphens: auto; }
 @media (max-width: 900px) {
   .rangka { grid-template-columns: minmax(0, 1fr); }
   .tbl-ikon { display: inline-block; }
-  .samping { display: none; position: fixed; inset: 65px 0 0 0; height: auto; z-index: 15; background: var(--bg); border: 0; }
+  .samping { display: none; position: fixed; inset: 65px 0 0 0; height: auto; align-self: stretch; justify-self: stretch; overflow-y: auto; overscroll-behavior: contain; z-index: 15; background: var(--bg); border: 0; }
   body.menu-buka .samping { display: block; }
   .sk span { font-size: 14px; }
 }
@@ -263,3 +263,13 @@ table.t tr.sorot td { background: color-mix(in oklab, var(--hl) 55%, var(--sf));
   .hal-cetak .uji-grid { font-size: 7.4pt; line-height: 1.3; grid-template-columns: 23% 1fr; gap: 0; }
   .hal-cetak .uji-grid .k, .hal-cetak .uji-grid .v { padding: 1px 4px; }
 }
+/* v1.3 cheat sheet per kegunaan */
+.flag { display: inline-block; padding: 3px 12px; border-radius: 999px; font: 600 13px "Figtree", sans-serif; letter-spacing: .02em; }
+.flag.kr { background: #b3261e; color: #fff; }
+.flag.op { background: var(--sf2); color: var(--mu); }
+.tengah { text-align: center; }
+table.kiri-t { margin: 8px 0 0; width: 100%; }
+table.kiri-t th { text-align: left; width: 26%; vertical-align: top; }
+table.kiri-t td { text-align: left; }
+.kertas p { text-align: left; }
+@media print { .flag { padding: 1px 6px; font-size: 7pt; } table.kiri-t { font-size: 7.4pt; } .kertas { break-inside: auto; } }
